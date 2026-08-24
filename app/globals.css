@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --border: #e1e5ee;
+  --fg: #0f131a;
+  --muted: #5b6578;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --accent-soft: #ecebfd;
+  --success: #0f9d58;
+  --success-soft: #e4f5ec;
+  --warn: #b45309;
+  --warn-soft: #fdf0dd;
+  --danger: #dc2626;
+  --danger-soft: #fdeaea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #090b0f;
+    --surface: #12151c;
+    --surface-2: #191d26;
+    --border: #242a35;
+    --fg: #e7eaf1;
+    --muted: #8b93a5;
+    --accent: #6f6af5;
+    --accent-fg: #ffffff;
+    --accent-soft: #1c1b3a;
+    --success: #34d399;
+    --success-soft: #10261f;
+    --warn: #fbbf24;
+    --warn-soft: #2a2010;
+    --danger: #f87171;
+    --danger-soft: #2c1416;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Retheme the LiveKit bar visualizer to match the app palette. These variable
+   names come from `@livekit/components-styles` (.lk-audio-bar-visualizer). */
+.nova-visualizer {
+  --lk-bg: transparent;
+  --lk-fg: var(--accent);
+  --lk-va-bar-bg: color-mix(in srgb, var(--muted) 28%, transparent);
+  --lk-va-bar-width: 10px;
+  --lk-va-bar-gap: 10px;
+  --lk-va-bar-border-radius: 999px;
+}
+
+@keyframes nova-pulse-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.nova-pulse-ring {
+  animation: nova-pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-pulse-ring {
+    animation: none;
+  }
+}
